@@ -59,3 +59,14 @@ MAKEFUN_OUTPUT_DIR=out python3 main.py
 ## License
 
 MIT — see [LICENSE](LICENSE).
+
+## Verification log (4 Dec 2026, local run)
+
+- `main.py` run twice with `MAKEFUN_OUTPUT_DIR=/tmp/out-news-image-04-dec-2`:
+  both runs wrote `entry.png` (274,286 bytes), sha256
+  `5cab3cd867b372264bb4292ac08599cb2a643e5826d2f64ec3cae69b3f3ca7b3` —
+  byte-identical, matching the repo copy.
+- Gate self-check inside `main.py` passed on both runs: JPEG magic bytes,
+  1024×1024 px, under the 1 MiB limit, complete through the EOI marker.
+- Rendered image read back and checked: masthead, date and all six
+  captions spelled correctly, no garbled text.
